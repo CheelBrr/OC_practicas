@@ -1,0 +1,132 @@
+MENU,Input
+Store SELECTOR
+Load SELECTOR
+Subt UNO
+Skipcond 400
+Jump CASO2
+JnS MINUS
+Jump MENU
+CASO2, Load SELECTOR
+Subt DOS
+Skipcond 400
+Jump CASO3
+JnS MAYUS 
+Jump MENU
+
+CASO3,Load SELECTOR
+Subt TRES
+Skipcond 400
+Jump CASO4
+JnS MOSTRAR
+Jump MENU
+CASO4,  Load SELECTOR
+Subt CUATRO
+Skipcond 400
+Jump MENU     
+Halt         
+
+MOSTRAR,HEX 0
+Load INICIO_CADENA
+ Store PTR           
+CICLO_M,LoadI PTR           
+Skipcond 400        
+Jump IMPRIMIR
+JumpI MOSTRAR       
+IMPRIMIR, Output
+Load PTR
+Add UNO
+Store PTR           
+Jump CICLO_M
+MINUS,HEX 0
+Load INICIO_CADENA
+Store PTR
+CICLO_MIN,  LoadI PTR
+ Skipcond 400
+Jump EVAL_MIN
+JumpI MINUS         
+EVAL_MIN,   Store TEMP          
+Subt A_MAYUS        
+Skipcond 000        
+Jump CHK_Z
+Jump SIG_MIN       
+CHK_Z,Load TEMP
+Subt Z_MAYUS       
+Skipcond 800       
+Jump CONVERTIR_MIN
+Jump SIG_MIN
+CONVERTIR_MIN, Load TEMP
+ Add DIFERENCIA     
+ StoreI PTR          
+SIG_MIN,  Load PTR
+Add UNO
+Store PTR
+Jump CICLO_MIN
+MAYUS,      HEX 0            
+ Load INICIO_CADENA
+ Store PTR        
+CICLO_MAY,  LoadI PTR        
+Skipcond 400     
+ Jump EVAL_MAY
+JumpI MAYUS      
+EVAL_MAY,   Store TEMP       
+Subt A_MINUS     
+Skipcond 000     
+Jump CHK_ZMAY    
+Jump SIG_MAY     
+CHK_ZMAY,   Load TEMP        
+ Subt Z_MINUS     
+ Skipcond 800     
+Jump CONV_MAY    
+ Jump SIG_MAY     
+CONV_MAY, Load TEMP        
+Subt DIFERENCIA  
+StoreI PTR       
+SIG_MAY,Load PTR         
+Add UNO          
+Store PTR        
+Jump CICLO_MAY
+
+SELECTOR,   DEC 0
+TEMP,  DEC 0
+UNO,   DEC 1
+DOS, DEC 2
+TRES,   DEC 3
+CUATRO,   DEC 4
+DIFERENCIA, DEC 32
+A_MAYUS,  DEC 65
+Z_MAYUS,  DEC 90
+A_MINUS,  DEC 97
+Z_MINUS,  DEC 122
+
+PTR,   HEX 00
+INICIO_CADENA, ADR CADENA
+CADENA,         DEC 79
+DEC 114
+ DEC 71
+DEC 97
+DEC 110
+DEC 105
+DEC 90
+DEC 97
+DEC 99
+DEC 105
+ DEC 79
+DEC 110
+DEC 32
+DEC 100
+DEC 101
+DEC 32
+DEC 67
+DEC 111
+DEC 109
+DEC 112
+DEC 117
+DEC 116
+DEC 97
+DEC 100
+DEC 111
+DEC 114
+DEC 97
+DEC 115
+DEC 10
+     DEC 00
